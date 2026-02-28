@@ -16,7 +16,7 @@
       --accent2:#22c55e;
       --shadow: 0 18px 50px rgba(0,0,0,.35);
       --radius:16px;
-      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
     }
     *{box-sizing:border-box}
     body{font-family:var(--font); margin:0; background:var(--bg); color:var(--text);}
@@ -31,10 +31,13 @@
     nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
     .navlink{padding:8px 10px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.05);text-decoration:none;color:var(--text);font-size:13px}
     .navlink:hover{background:rgba(255,255,255,.09)}
-    .hero{padding:44px 0 24px}
+    .hero{padding:44px 0 24px; position:relative; overflow:hidden}
+    .hero::before{content:''; position:absolute; inset:-40px; background:url('assets/hero-tech.png') center/cover no-repeat; opacity:.22; filter:saturate(1.1) contrast(1.05);}
+    .hero::after{content:''; position:absolute; inset:0; background: radial-gradient(60% 60% at 20% 30%, rgba(79,140,255,.26), transparent 60%), radial-gradient(50% 50% at 80% 20%, rgba(34,197,94,.16), transparent 55%);}
+    .hero > .container{position:relative; z-index:1}
     .hero__grid{display:grid;grid-template-columns: 1.2fr .8fr;gap:18px}
     @media (max-width: 900px){.hero__grid{grid-template-columns:1fr}}
-    .card{border:1px solid var(--border);background:rgba(255,255,255,.04);border-radius:20px;box-shadow:var(--shadow);padding:18px}
+    .card{border:1px solid var(--border);background:rgba(255,255,255,.045); backdrop-filter: blur(6px);border-radius:20px;box-shadow:var(--shadow);padding:18px}
     .kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1px solid rgba(79,140,255,.35);background:rgba(79,140,255,.12);font-size:12px;color:var(--text)}
     h1{margin:12px 0 10px;font-size:34px;line-height:1.12}
     @media (max-width: 520px){h1{font-size:28px}}
@@ -46,7 +49,7 @@
     .btn.wa{border-color: rgba(34,197,94,.35); background: rgba(34,197,94,.14)}
     .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
     @media (max-width: 520px){.stats{grid-template-columns:1fr}}
-    .stat{border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.04);padding:12px}
+    .stat{border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.045); backdrop-filter: blur(6px);padding:12px}
     .stat b{display:block;font-size:14px}
     .stat span{color:var(--muted);font-size:12px}
     .section{padding:26px 0}
@@ -54,11 +57,15 @@
     .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
     @media (max-width: 980px){.grid{grid-template-columns:repeat(2,1fr)}}
     @media (max-width: 640px){.grid{grid-template-columns:1fr}}
-    .service{border:1px solid var(--border);border-radius:18px;background:rgba(255,255,255,.04);padding:14px}
+    .service{border:1px solid var(--border);border-radius:18px;background:rgba(255,255,255,.045); backdrop-filter: blur(6px);padding:14px}
     .service h3{margin:0 0 6px;font-size:15px}
     .service p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
     footer{border-top:1px solid var(--border);padding:18px 0;color:var(--muted);font-size:13px}
   </style>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
   <header>
@@ -168,6 +175,10 @@
   <style>
     .cb-fab{position:fixed;right:18px;bottom:18px;z-index:99999;width:56px;height:56px;border-radius:999px;border:1px solid var(--border);background:linear-gradient(135deg,var(--accent), #7c3aed);color:#fff;box-shadow:var(--shadow);cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:var(--font);transition:transform .15s ease, filter .15s ease;}
     .cb-fab:hover{transform:translateY(-2px);filter:brightness(1.05);}
+    .cb-robot{font-size:22px; line-height:1;}
+    .cb-hint{position:fixed; right:86px; bottom:28px; z-index:99999; max-width:220px; padding:10px 12px; border-radius:14px; border:1px solid var(--border); background:rgba(15,27,49,.85); color:var(--text); box-shadow:var(--shadow); font-size:12px; line-height:1.25; opacity:0; transform: translateY(6px); pointer-events:none; transition: opacity .2s ease, transform .2s ease;}
+    .cb-hint.show{opacity:1; transform: translateY(0);}
+    @media (max-width: 520px){.cb-hint{display:none;}}
     .cb-panel{position:fixed;right:18px;bottom:84px;width:min(380px, calc(100vw - 36px));height:560px;max-height:calc(100vh - 120px);background:rgba(11,18,32,.92);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;z-index:99999;font-family:var(--font);color:var(--text);display:none;}
     .cb-panel.open{display:grid;grid-template-rows:auto 1fr auto;}
     .cb-header{padding:12px;background:linear-gradient(180deg, rgba(79,140,255,.25), rgba(15,27,49,.65));border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;}
@@ -194,7 +205,8 @@
     .cb-send:hover{background:rgba(79,140,255,.28);}
   </style>
 
-  <button class="cb-fab" id="cbFab" aria-label="Abrir chat">💬</button>
+  <button class="cb-fab" id="cbFab" aria-label="Abrir chat"><span class="cb-robot" aria-hidden="true">🤖</span></button>
+  <div class="cb-hint" id="cbHint">Hola 👋 Soy el asistente de Cris. ¿Te ayudo?</div>
 
   <div class="cb-panel" id="cbPanel" role="dialog" aria-label="Chat">
     <div class="cb-header">
@@ -481,10 +493,17 @@
         startFlowForIssue(text);
       }
 
-      function open(){ panel.classList.add('open'); input.focus(); scrollToBottom(); }
-      function close(){ panel.classList.remove('open'); }
+      const hint = document.getElementById('cbHint');
+      function showHint(){ if(!hint) return; hint.classList.add('show'); }
+      function hideHint(){ if(!hint) return; hint.classList.remove('show'); }
+      function showHintSoon(){ if(!hint) return; setTimeout(() => { if(!panel.classList.contains('open')) showHint(); }, 900); }
+      // show initial hint
+      setTimeout(() => { if(!panel.classList.contains('open')) showHint(); }, 1200);
+      function open(){ panel.classList.add('open'); input.focus(); scrollToBottom(); hideHint(); }
+      function close(){ panel.classList.remove('open'); showHintSoon(); }
 
-      fab.addEventListener('click', () => panel.classList.contains('open') ? close() : open());
+
+      fab.addEventListener('click', () => { if(panel.classList.contains('open')) { close(); } else { hideHint(); open(); } });
       closeBtn.addEventListener('click', close);
       send.addEventListener('click', handleSend);
       input.addEventListener('keydown', (e) => { if(e.key === 'Enter') handleSend(); });
