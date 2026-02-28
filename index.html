@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta name="google-site-verification" content="TG-lDwuLqgllqHwnGwhejpePnCCIrTvxpjKQgdOIPAw" />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CRISFERRE - Sistem Solutions</title>
@@ -165,115 +164,34 @@
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 
-  <!-- ✅ CHAT BOX (Vercel API + WhatsApp + Email copy) -->
+  <!-- ✅ CHAT BOX (Flow v3: preguntas más completas → si NO/negativo deriva a Cristian) -->
   <style>
-    .cb-fab{
-      position: fixed; right: 18px; bottom: 18px; z-index: 99999;
-      width: 56px; height: 56px; border-radius: 999px;
-      border: 1px solid var(--border);
-      background: linear-gradient(135deg, var(--accent), #7c3aed);
-      color: white; box-shadow: var(--shadow);
-      cursor: pointer; display:flex; align-items:center; justify-content:center;
-      font-family: var(--font); transition: transform .15s ease, filter .15s ease;
-    }
-    .cb-fab:hover{ transform: translateY(-2px); filter: brightness(1.05); }
-
-    .cb-panel{
-      position: fixed; right: 18px; bottom: 84px;
-      width: min(380px, calc(100vw - 36px));
-      height: 560px; max-height: calc(100vh - 120px);
-      background: rgba(11,18,32,.92); backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 18px; box-shadow: var(--shadow);
-      overflow: hidden; z-index: 99999; font-family: var(--font);
-      color: var(--text); display: none;
-    }
-    .cb-panel.open{ display: grid; grid-template-rows: auto 1fr auto; }
-
-    .cb-header{
-      padding: 12px;
-      background: linear-gradient(180deg, rgba(79,140,255,.25), rgba(15,27,49,.65));
-      border-bottom: 1px solid var(--border);
-      display:flex; align-items:center; justify-content: space-between; gap: 10px;
-    }
-    .cb-title{ display:flex; align-items:center; gap:10px; min-width: 0; }
-    .cb-avatar{
-      width: 36px; height: 36px; border-radius: 999px;
-      background: linear-gradient(135deg, var(--accent2), var(--accent));
-      display:flex; align-items:center; justify-content:center;
-      font-weight: 900; color: #081321; flex: 0 0 auto;
-    }
-    .cb-title h4{ margin:0; font-size: 14px; line-height:1.1; }
-    .cb-title p{ margin:2px 0 0; font-size: 12px; color: var(--muted); }
-
-    .cb-actions{ display:flex; gap:8px; align-items:center; }
-    .cb-btn{
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,.06);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 8px 10px;
-      cursor: pointer;
-      font-size: 12px;
-      display:inline-flex; align-items:center; gap:6px;
-      white-space:nowrap;
-    }
-    .cb-btn:hover{ background: rgba(255,255,255,.10); }
-    .cb-btn.wa{ border-color: rgba(34,197,94,.35); background: rgba(34,197,94,.14); }
-    .cb-btn.close{ width: 34px; height:34px; justify-content:center; padding:0; }
-
-    .cb-messages{ padding: 14px 12px; overflow:auto; display:flex; flex-direction:column; gap:10px; }
-    .cb-row{ display:flex; }
-    .cb-row.user{ justify-content:flex-end; }
-    .cb-row.bot{ justify-content:flex-start; }
-
-    .cb-bubble{
-      max-width: 86%;
-      padding: 10px 10px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,.06);
-      font-size: 13px;
-      line-height: 1.25;
-      white-space: pre-wrap;
-      word-wrap: break-word;
-    }
-    .cb-row.user .cb-bubble{ background: rgba(79,140,255,.18); border-color: rgba(79,140,255,.35); }
-    .cb-row.bot .cb-bubble{ background: rgba(34,197,94,.12); border-color: rgba(34,197,94,.30); }
-    .cb-meta{ margin-top:6px; font-size: 11px; color: var(--muted); }
-
-    .cb-footer{
-      border-top: 1px solid var(--border);
-      padding: 10px;
-      background: rgba(15,27,49,.55);
-      display:flex; gap:8px; align-items:center;
-    }
-    .cb-input{
-      flex:1; min-width:0;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,.06);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 10px 10px;
-      outline:none;
-      font-size: 13px;
-    }
-    .cb-send{
-      border: 1px solid rgba(79,140,255,.45);
-      background: rgba(79,140,255,.22);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 10px 12px;
-      cursor:pointer;
-      font-weight:800;
-    }
-    .cb-send:hover{ background: rgba(79,140,255,.28); }
-
-    .cb-typing{ display:inline-flex; gap:4px; align-items:center; }
-    .cb-dot{ width:6px;height:6px;border-radius:99px;background: rgba(234,240,255,.7); animation: cb-bounce 1s infinite ease-in-out; }
-    .cb-dot:nth-child(2){ animation-delay:.15s; }
-    .cb-dot:nth-child(3){ animation-delay:.30s; }
-    @keyframes cb-bounce{ 0%,80%,100%{transform:translateY(0);opacity:.6} 40%{transform:translateY(-4px);opacity:1} }
+    .cb-fab{position:fixed;right:18px;bottom:18px;z-index:99999;width:56px;height:56px;border-radius:999px;border:1px solid var(--border);background:linear-gradient(135deg,var(--accent), #7c3aed);color:#fff;box-shadow:var(--shadow);cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:var(--font);transition:transform .15s ease, filter .15s ease;}
+    .cb-fab:hover{transform:translateY(-2px);filter:brightness(1.05);}
+    .cb-panel{position:fixed;right:18px;bottom:84px;width:min(380px, calc(100vw - 36px));height:560px;max-height:calc(100vh - 120px);background:rgba(11,18,32,.92);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;z-index:99999;font-family:var(--font);color:var(--text);display:none;}
+    .cb-panel.open{display:grid;grid-template-rows:auto 1fr auto;}
+    .cb-header{padding:12px;background:linear-gradient(180deg, rgba(79,140,255,.25), rgba(15,27,49,.65));border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;}
+    .cb-title{display:flex;align-items:center;gap:10px;min-width:0;}
+    .cb-avatar{width:36px;height:36px;border-radius:999px;background:linear-gradient(135deg,var(--accent2),var(--accent));display:flex;align-items:center;justify-content:center;font-weight:900;color:#081321;flex:0 0 auto;}
+    .cb-title h4{margin:0;font-size:14px;line-height:1.1;}
+    .cb-title p{margin:2px 0 0;font-size:12px;color:var(--muted);}
+    .cb-actions{display:flex;gap:8px;align-items:center;}
+    .cb-btn{border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);border-radius:10px;padding:8px 10px;cursor:pointer;font-size:12px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+    .cb-btn:hover{background:rgba(255,255,255,.10);}
+    .cb-btn.wa{border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.14);}
+    .cb-btn.close{width:34px;height:34px;justify-content:center;padding:0;}
+    .cb-messages{padding:14px 12px;overflow:auto;display:flex;flex-direction:column;gap:10px;}
+    .cb-row{display:flex;}
+    .cb-row.user{justify-content:flex-end;}
+    .cb-row.bot{justify-content:flex-start;}
+    .cb-bubble{max-width:86%;padding:10px 10px;border-radius:14px;border:1px solid var(--border);background:rgba(255,255,255,.06);font-size:13px;line-height:1.25;white-space:pre-wrap;word-wrap:break-word;}
+    .cb-row.user .cb-bubble{background:rgba(79,140,255,.18);border-color:rgba(79,140,255,.35);}
+    .cb-row.bot .cb-bubble{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.30);}
+    .cb-meta{margin-top:6px;font-size:11px;color:var(--muted);}
+    .cb-footer{border-top:1px solid var(--border);padding:10px;background:rgba(15,27,49,.55);display:flex;gap:8px;align-items:center;}
+    .cb-input{flex:1;min-width:0;border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);border-radius:12px;padding:10px 10px;outline:none;font-size:13px;}
+    .cb-send{border:1px solid rgba(79,140,255,.45);background:rgba(79,140,255,.22);color:var(--text);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:800;}
+    .cb-send:hover{background:rgba(79,140,255,.28);}
   </style>
 
   <button class="cb-fab" id="cbFab" aria-label="Abrir chat">💬</button>
@@ -284,7 +202,7 @@
         <div class="cb-avatar">CF</div>
         <div style="min-width:0">
           <h4>CRISFERRE · Asistente</h4>
-          <p>Soporte real · Diagnóstico rápido</p>
+          <p>Preguntas rápidas → WhatsApp con Cristian</p>
         </div>
       </div>
       <div class="cb-actions">
@@ -313,90 +231,179 @@
       const input = document.getElementById('cbInput');
       const send = document.getElementById('cbSend');
 
-      const STORAGE_KEY = 'crisferre_chat_messages_vercel_v1';
+      const STORAGE_KEY = 'crisferre_chat_messages_flow_v3';
+      const FLOW_KEY = 'crisferre_chat_flow_state_v3';
       const WA_NUMBER = '5493624543425';
 
-      function nowTime(){
-        const d = new Date();
-        return d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
-      }
+      function nowTime(){ const d = new Date(); return d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}); }
       function scrollToBottom(){ list.scrollTop = list.scrollHeight; }
       function save(messages){ localStorage.setItem(STORAGE_KEY, JSON.stringify(messages)); }
-      function load(){
-        try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
-        catch(e){ return []; }
-      }
+      function load(){ try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch(e){ return []; } }
+      function saveFlow(flow){ localStorage.setItem(FLOW_KEY, JSON.stringify(flow)); }
+      function loadFlow(){ try{ return JSON.parse(localStorage.getItem(FLOW_KEY)) || null; } catch(e){ return null; } }
+      function clearFlow(){ localStorage.removeItem(FLOW_KEY); }
 
       function addBubble(role, text, time = nowTime(), persist = true){
         const row = document.createElement('div');
         row.className = 'cb-row ' + (role === 'user' ? 'user' : 'bot');
-
         const bubble = document.createElement('div');
         bubble.className = 'cb-bubble';
-
         const content = document.createElement('div');
         content.textContent = text;
-
         const meta = document.createElement('div');
         meta.className = 'cb-meta';
         meta.textContent = time;
-
-        bubble.appendChild(content);
-        bubble.appendChild(meta);
-        row.appendChild(bubble);
-        list.appendChild(row);
+        bubble.appendChild(content); bubble.appendChild(meta);
+        row.appendChild(bubble); list.appendChild(row);
         scrollToBottom();
-
         if(persist){
           const messages = load();
           messages.push({ role, text, time });
           save(messages);
         }
       }
-
-      function render(messages){
-        list.innerHTML = '';
-        messages.forEach(m => addBubble(m.role, m.text, m.time, false));
-        scrollToBottom();
-      }
-
-      function addTyping(){
-        const row = document.createElement('div');
-        row.className = 'cb-row bot';
-        row.id = 'cbTypingRow';
-
-        const bubble = document.createElement('div');
-        bubble.className = 'cb-bubble';
-
-        const typing = document.createElement('div');
-        typing.className = 'cb-typing';
-        typing.innerHTML = '<span class="cb-dot"></span><span class="cb-dot"></span><span class="cb-dot"></span>';
-
-        const meta = document.createElement('div');
-        meta.className = 'cb-meta';
-        meta.textContent = 'escribiendo…';
-
-        bubble.appendChild(typing);
-        bubble.appendChild(meta);
-        row.appendChild(bubble);
-        list.appendChild(row);
-        scrollToBottom();
-      }
-      function removeTyping(){
-        const row = document.getElementById('cbTypingRow');
-        if(row) row.remove();
-      }
+      function render(messages){ list.innerHTML=''; messages.forEach(m => addBubble(m.role,m.text,m.time,false)); scrollToBottom(); }
 
       function openWA(prefill){
         const msg = encodeURIComponent(prefill || "Hola Cristian, necesito ayuda");
         window.open('https://wa.me/' + WA_NUMBER + '?text=' + msg, '_blank', 'noopener');
       }
 
-      waBtn.addEventListener('click', () => {
-        const msgs = load().filter(m => m.role === 'user');
-        const last = msgs.length ? msgs[msgs.length - 1].text : "";
-        openWA(last ? ("Hola Cristian, te escribo desde tu web CRISFERRE. Mi consulta: " + last) : "");
-      });
+      function normalizeYesNo(t){
+        const s = (t||"").trim().toLowerCase();
+        const yes = ["si","sí","s","ok","dale","ya","y","yes","claro","correcto"];
+        const no  = ["no","n","todavia","todavía","aun no","aún no","negativo","nop","nope"];
+        if (yes.includes(s)) return "yes";
+        if (no.includes(s)) return "no";
+        return null;
+      }
+
+      function pickIntent(t){
+        const text = (t||"").toLowerCase();
+        const has = (...k) => k.some(x => text.includes(x));
+        if (has("instalar","instalacion","instalación","programa","software","office","photoshop","autocad","chrome","driver")) return "install";
+        if (has("actualizar","actualizacion","actualización","update","windows update","parche")) return "update";
+        if (has("web","pagina","página","sitio","landing","seo","dominio","hosting")) return "web";
+        if (has("app","aplicacion","aplicación","android","ios")) return "app";
+        if (has("virus","malware","hack","seguridad","ransom")) return "security";
+        if (has("remoto","anydesk","teamviewer","soporte remoto")) return "remote";
+        if (has("celular","telefono","teléfono","tablet","android","iphone","ipad")) return "mobile";
+        if (has("no prende","no enciende","no carga","cargador","bateria","batería")) return "power";
+        if (has("no da imagen","pantalla negra","sin imagen","no video","no vídeo")) return "display";
+        if (has("pc","notebook","computadora","laptop")) return "pc";
+        return "general";
+      }
+
+      function deviceLabelFromIntent(intent){
+        switch(intent){
+          case "pc": return "la PC / notebook";
+          case "mobile": return "el celular / tablet";
+          case "power": return "el equipo";
+          case "display": return "la pantalla / equipo";
+          default: return "el equipo";
+        }
+      }
+
+      function quickFix(intent){
+        switch(intent){
+          case "pc":
+            return "✅ Solución rápida (PC lenta):\n1) Reiniciá.\n2) Ctrl+Shift+Esc → mirá si el Disco está al 100%.\n3) Si está al 100%, suele ser limpieza/antivirus o pasar a SSD.";
+          case "mobile":
+            return "✅ Solución rápida (celular/tablet):\n1) Reiniciá.\n2) Revisá almacenamiento libre (mínimo 2–3 GB).\n3) Actualizá apps y borrá caché de las apps pesadas.";
+          case "security":
+            return "✅ Solución rápida (virus/seguridad):\n1) Desconectá Internet.\n2) No ingreses contraseñas.\n3) Escaneo con Windows Defender/antivirus y avisame qué detecta.";
+          case "remote":
+            return "✅ Soporte remoto:\n1) ¿Windows 10/11?\n2) ¿AnyDesk o TeamViewer?\n3) Contame el error exacto. Cristian se conecta y lo vemos.";
+          case "web":
+            return "✅ Web:\n1) Rubro/actividad\n2) ¿WhatsApp + formulario?\n3) ¿Tenés logo/colores?";
+          case "app":
+            return "✅ App:\n1) ¿Qué problema resuelve?\n2) ¿Usuarios (cliente/admin)?\n3) 3 pantallas clave";
+          default:
+            return "✅ Decime si es: 1) PC 2) Celular/Tablet 3) Virus 4) Web 5) App 6) Remoto.";
+        }
+      }
+
+      function buildWAMessage(issue, intent, answers){
+        const transcript = load().slice(-10).map(m => (m.role==='user'?'Cliente: ':'Asistente: ') + m.text).join("\n");
+        const label = deviceLabelFromIntent(intent);
+        const ans = answers && Object.keys(answers).length
+          ? ("\n\nRespuestas rápidas:\n" + Object.entries(answers).map(([k,v]) => `- ${k}: ${v}`).join("\n"))
+          : "";
+        return (
+          "Hola Cristian, te escribo desde tu web CRISFERRE.\n" +
+          "Consulta: " + issue + "\n" +
+          "Tipo: " + intent + "\n" +
+          "Equipo: " + label + ans + "\n\n" +
+          "Resumen del chat:\n" + transcript
+        );
+      }
+
+      async function logToEmail(message){
+        try{
+          await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message, page: location.href, tz: Intl.DateTimeFormat().resolvedOptions().timeZone || null })
+          });
+        }catch(e){}
+      }
+
+      function questionFlowFor(intent){
+        const common = [
+          { key: "¿Prende alguna luz?", q: "¿Prende alguna luz (teclado/indicador/carga)? (SI/NO)" },
+          { key: "¿Hace algún ruido?", q: "¿Hace algún ruido (ventilador/arranque/beep)? (SI/NO)" },
+          { key: "¿Da imagen?", q: "¿Da imagen en pantalla? (SI/NO)" },
+          { key: "¿Probaste otro cargador?", q: "¿Probaste con otro cargador/fuente? (SI/NO)" },
+          { key: "¿Se cayó o golpeó?", q: "¿Se te cayó el aparato o recibió un golpe? (SI/NO)" },
+        ];
+        if (intent === "power" || intent === "display") return common;
+        if (intent === "pc") return [
+          { key: "¿Reiniciaste?", q: "¿Ya probaste reiniciando la PC? (SI/NO)" },
+          { key: "¿Disco 100%?", q: "¿Ves el Disco al 100% en el Administrador de tareas? (SI/NO)" },
+          { key: "¿Se cayó o golpeó?", q: "¿Se cayó o recibió un golpe recientemente? (SI/NO)" },
+        ];
+        if (intent === "mobile") return [
+          { key: "¿Reiniciaste?", q: "¿Ya probaste reiniciando el celular/tablet? (SI/NO)" },
+          { key: "¿Otro cargador?", q: "¿Probaste con otro cargador/cable? (SI/NO)" },
+          { key: "¿Se cayó o golpeó?", q: "¿Se te cayó el aparato o recibió un golpe? (SI/NO)" },
+        ];
+        return [{ key: "¿Reiniciaste?", q: "¿Ya probaste reiniciando el equipo? (SI/NO)" }];
+      }
+
+      function handoffToCristian(flow, reasonText){
+        addBubble('bot', "Ok ✅ " + (reasonText ? reasonText + "\n" : "") + "Te paso con el que sabe… CRISTIAN. Abriendo WhatsApp ahora…");
+        setTimeout(() => {
+          openWA(buildWAMessage(flow.issue, flow.intent, flow.answers));
+          clearFlow();
+        }, 900);
+      }
+
+      function startFlowForIssue(issueText){
+        const intent = pickIntent(issueText);
+        const flow = { mode: "qna", intent, issue: issueText, step: 0, answers: {}, startedAt: Date.now(), questions: [] };
+
+        if (intent === "install") {
+          flow.mode = "collect";
+          flow.collect = { stage: 0, program: "", os: "", purpose: "install" };
+        } else if (intent === "update") {
+          flow.mode = "collect";
+          flow.collect = { stage: 0, target: "", os: "", purpose: "update" };
+        } else {
+          flow.questions = questionFlowFor(intent);
+        }
+
+        saveFlow(flow);
+
+        if (flow.mode === "collect") {
+          if (intent === "install") {
+            addBubble('bot', "Perfecto ✅ Para ayudarte con la instalación:\n1) ¿Qué programa querés instalar? (ej: Office, AutoCAD, Photoshop)");
+          } else {
+            addBubble('bot', "Perfecto ✅ Para la actualización:\n1) ¿Actualización de qué necesitás? (Windows, drivers, apps, Android, etc.)");
+          }
+        } else {
+          addBubble('bot', quickFix(intent) + "\n\nPregunta rápida: " + flow.questions[0].q);
+        }
+      }
 
       async function handleSend(){
         const text = (input.value || '').trim();
@@ -404,25 +411,74 @@
 
         addBubble('user', text);
         input.value = '';
-        addTyping();
+        logToEmail(text);
 
-        try{
-          const res = await fetch('/api/chat', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              message: text,
-              page: location.href,
-              tz: Intl.DateTimeFormat().resolvedOptions().timeZone || null
-            })
-          });
-          const data = await res.json();
-          removeTyping();
-          addBubble('bot', (data && data.reply) ? data.reply : 'Gracias. ¿Podés darme un poco más de detalle?');
-        }catch(err){
-          removeTyping();
-          addBubble('bot', 'Ahora mismo no pude conectar. Probá de nuevo o tocá WhatsApp.');
+        const flow = loadFlow();
+
+        if (flow && flow.mode === "collect") {
+          if (flow.intent === "install") {
+            if (flow.collect.stage === 0) {
+              flow.collect.program = text; flow.collect.stage = 1;
+              flow.answers["Programa"] = text;
+              saveFlow(flow);
+              addBubble('bot', "Genial.\n2) ¿Qué sistema operativo tenés? (Windows 10/11, Mac, Android, etc.)");
+              return;
+            }
+            if (flow.collect.stage === 1) {
+              flow.collect.os = text;
+              flow.answers["Sistema operativo"] = text;
+              saveFlow(flow);
+              return handoffToCristian(flow, "Con estos datos ya lo coordinamos por WhatsApp.");
+            }
+          }
+          if (flow.intent === "update") {
+            if (flow.collect.stage === 0) {
+              flow.collect.target = text; flow.collect.stage = 1;
+              flow.answers["Actualización"] = text;
+              saveFlow(flow);
+              addBubble('bot', "Perfecto.\n2) ¿En qué equipo/sistema es? (Windows 10/11, Android, iPhone, etc.)");
+              return;
+            }
+            if (flow.collect.stage === 1) {
+              flow.collect.os = text;
+              flow.answers["Equipo/Sistema"] = text;
+              saveFlow(flow);
+              return handoffToCristian(flow, "Listo. Te paso con Cristian para hacerlo bien y seguro.");
+            }
+          }
         }
+
+        if (flow && flow.mode === "qna" && flow.questions && flow.questions.length) {
+          const yn = normalizeYesNo(text);
+          const q = flow.questions[flow.step];
+
+          if (!yn) {
+            addBubble('bot', "Para avanzar rápido: respondé SI o NO 🙂\n" + q.q);
+            return;
+          }
+
+          flow.answers[q.key] = (yn === "yes" ? "SI" : "NO");
+          saveFlow(flow);
+
+          if (yn === "no") {
+            return handoffToCristian(flow, "Entendido (respuesta negativa).");
+          }
+
+          flow.step += 1;
+
+          if (flow.step >= flow.questions.length) {
+            addBubble('bot', "Perfecto ✅ Gracias por las respuestas.\n¿Sigue con el problema? (SI/NO)");
+            flow.questions = [{ key: "¿Sigue el problema?", q: "¿Sigue con el problema? (SI/NO)" }];
+            flow.step = 0;
+            saveFlow(flow);
+            return;
+          }
+
+          addBubble('bot', flow.questions[flow.step].q);
+          return;
+        }
+
+        startFlowForIssue(text);
       }
 
       function open(){ panel.classList.add('open'); input.focus(); scrollToBottom(); }
@@ -433,8 +489,15 @@
       send.addEventListener('click', handleSend);
       input.addEventListener('keydown', (e) => { if(e.key === 'Enter') handleSend(); });
 
+      waBtn.addEventListener('click', () => {
+        const msgs = load().filter(m => m.role === 'user');
+        const last = msgs.length ? msgs[msgs.length - 1].text : "";
+        openWA(last ? ("Hola Cristian, te escribo desde tu web CRISFERRE. Mi consulta: " + last) : "");
+      });
+
       clearBtn.addEventListener('click', () => {
         localStorage.removeItem(STORAGE_KEY);
+        clearFlow();
         render([]);
         addBubble('bot', '¡Listo! Chat borrado. ¿En qué puedo ayudarte?', nowTime(), false);
       });
@@ -444,13 +507,8 @@
       else{
         addBubble('bot',
 `Hola 👋 Soy el asistente de CRISFERRE – Sistem Solutions.
-Para ayudarte rápido, decime qué necesitás:
-1) PC/Notebook
-2) Celular/Tablet
-3) Virus/Seguridad
-4) Web
-5) App
-6) Soporte remoto`,
+Contame tu problema y te hago preguntas rápidas.
+Si respondés NO/negativo, te paso directo con Cristian por WhatsApp.`,
           nowTime(), false
         );
       }
